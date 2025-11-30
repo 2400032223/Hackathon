@@ -1,4 +1,3 @@
-// Initial curated ideas (admin-style recommendations)
 export const initialIdeas = [
   {
     id: 1,
@@ -9,6 +8,7 @@ export const initialIdeas = [
     impact: "High",
     description:
       "Use texture paint or peel-and-stick wallpaper on one wall, combine with 2–3 framed prints to make the space look premium.",
+    image: "wall.jpg",
   },
   {
     id: 2,
@@ -18,7 +18,8 @@ export const initialIdeas = [
     cost: "₹7,000 – ₹12,000",
     impact: "Medium",
     description:
-      "Add vertical metal stands, 6–8 plants and warm string lights. This makes the home more attractive for tenants & buyers.",
+      "Add vertical metal stands, 6–8 plants and warm string lights. Increases home beauty and rental appeal.",
+    image: "balcony.jpg",
   },
   {
     id: 3,
@@ -28,6 +29,18 @@ export const initialIdeas = [
     cost: "₹10,000 – ₹18,000",
     impact: "High",
     description:
-      "Switch tube lights to warm LED panel lights and a few smart bulbs. Greatly improves photos and first impression.",
+      "Replace tube lights with panel lights and add a few smart bulbs. Improves photos and first impression.",
+    image: "lights.jpg",
   },
+  {
+    id: 4,
+    title: "Living Area Design",
+    type: "Premium",
+    area: "Living Area",
+    cost: "₹15,000",
+    impact: "High",
+    description:
+      "Make living area attractive by adding wall frames, plants, and accent furniture layout.",
+    image: "living.jpg",
+  }
 ];

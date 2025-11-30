@@ -6,33 +6,28 @@ const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  const navClasses = ({ isActive }) =>
-    `px-3 py-1.5 rounded-full text-xs md:text-sm font-medium transition ${
-      isActive
-        ? "bg-sky-600 text-white shadow"
-        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-    }`;
-
   const handleLogout = () => {
     logout();
     navigate("/");
   };
 
+  const navClasses = ({ isActive }) =>
+    `px-3 py-1 rounded-full text-sm font-medium ${
+      isActive
+        ? "bg-sky-600 text-white"
+        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+    }`;
+
   return (
-    <header className="sticky top-0 z-30 bg-white/80 backdrop-blur border-b border-slate-200">
-      <nav className="container flex items-center justify-between py-3 gap-4">
+    <header className="sticky top-0 z-20 bg-white/80 backdrop-blur border-b border-slate-200">
+      <nav className="container flex items-center justify-between py-3">
         <Link to="/" className="flex items-center gap-2">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-2xl app-gradient text-white font-bold shadow-md">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl app-gradient text-white font-bold shadow">
             HU
           </span>
-          <div className="leading-tight">
-            <p className="text-sm font-semibold text-slate-800">
-              Home Upgrade Hub
-            </p>
-            <p className="text-[11px] text-slate-500">
-              For Indian middle-class homes
-            </p>
-          </div>
+          <span className="font-semibold text-slate-800">
+            Home Upgrade Ideas
+          </span>
         </Link>
 
         <div className="hidden md:flex items-center gap-2">
@@ -55,26 +50,25 @@ const Navbar = () => {
             <>
               <Link
                 to="/login"
-                className="px-3 py-1.5 text-xs md:text-sm rounded-full border border-sky-500 text-sky-700 hover:bg-sky-50"
+                className="px-3 py-1 text-sm font-medium rounded-full border border-sky-500 text-sky-700 hover:bg-sky-50"
               >
                 Login
               </Link>
               <Link
                 to="/register"
-                className="px-3 py-1.5 text-xs md:text-sm rounded-full bg-sky-600 text-white hover:bg-sky-700"
+                className="px-3 py-1 text-sm font-medium rounded-full bg-sky-600 text-white hover:bg-sky-700"
               >
                 Register
               </Link>
             </>
           ) : (
             <>
-              <span className="hidden sm:inline text-xs text-slate-600">
-                Hi,{" "}
-                <span className="font-semibold">{user.name || "User"}</span>
+              <span className="hidden sm:inline text-sm text-slate-600">
+                Hi, <span className="font-semibold">{user.name || "User"}</span>
               </span>
               <button
                 onClick={handleLogout}
-                className="px-3 py-1.5 text-xs md:text-sm rounded-full bg-rose-500 text-white hover:bg-rose-600"
+                className="px-3 py-1 text-sm font-medium rounded-full bg-rose-500 text-white hover:bg-rose-600"
               >
                 Logout
               </button>
